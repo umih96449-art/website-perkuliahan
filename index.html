@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Mahasiswa STIT MU Kediri - PAI</title>
+<style>
+:root{--primary:#4f46e5;--secondary:#7c3aed;--ink:#1f2937;--muted:#64748b;--bg:#f3f5ff;--card:#fff}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:30px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(22px,4vw,32px)}
+header p{margin:0;opacity:.95}
+.container{max-width:1050px;margin:0 auto;padding:24px 18px}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:var(--card);padding:20px;border-radius:16px;box-shadow:0 4px 14px rgba(31,41,55,.08);text-align:center}
+.semester{cursor:pointer;border:1px solid #e5e7eb;transition:.2s;font-weight:700;color:var(--primary);font-size:18px}
+.semester:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(79,70,229,.14)}
+.semester small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:7px}
+.hidden{display:none!important}
+button{border:0;background:var(--primary);color:#fff;padding:11px 16px;border-radius:9px;cursor:pointer;font-size:14px;margin-bottom:18px}
+button:hover{background:#4338ca}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.course-card{text-align:left;padding:18px}
+.course-card h3{font-size:17px;margin:0 0 14px;line-height:1.4}
+.links{display:flex;flex-wrap:wrap;gap:9px}
+.links a{display:inline-block;text-decoration:none;padding:9px 12px;border-radius:8px;background:#eef2ff;color:#4338ca;font-size:13px;font-weight:600}
+.links a.youtube{background:#fff1f2;color:#be123c}
+.links a:hover{filter:brightness(.96)}
+.empty{color:var(--muted);font-size:13px;font-style:italic}
+.note{color:var(--muted);font-size:13px;margin-top:18px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 Website Mahasiswa STIT MU Kediri</h1>
+  <p>Program Studi Pendidikan Agama Islam</p>
+</header>
+
+<main>
+  <section class="container" id="home">
+    <h2>Pilih Semester</h2>
+    <div class="grid" id="semesterGrid"></div>
+    <p class="note">Materi Semester 4–8 akan ditambahkan secara bertahap.</p>
+  </section>
+
+  <section class="container hidden" id="semesterPage">
+    <button type="button" onclick="goHome()">← Kembali ke Daftar Semester</button>
+    <h2 id="semesterTitle"></h2>
+    <div class="course-grid" id="content"></div>
+  </section>
+</main>
+<footer>Website Mahasiswa STIT MU Kediri · Program Studi Pendidikan Agama Islam</footer>
+
+<script>
+const attendanceUrl = "https://bit.ly/42MGWuN";
+const data = {
+  1: [
+    {nama:"Study Al Qur'an",file:"https://drive.google.com/drive/folders/11UtTnZdzvnWPLOFQJs7pw_r1XSjb7_TZ",yt:"https://youtube.com/playlist?list=PL5dcfbQ7WgMc79Y587f5XHDHd789QTpPC"},
+    {nama:"Bahasa Inggris",file:"https://drive.google.com/drive/folders/1HV7DepQxb6d_ahBoTJ4ETiL8sEleAcMC",yt:"https://youtube.com/playlist?list=PL5dcfbQ7WgMcHiupcdQSD2oNwSilqIv_8"},
+    {nama:"Bahasa Indonesia",file:"https://drive.google.com/drive/folders/1IRioIECEYL0TP_pgSC3nSim3PTj5U9sO",yt:"https://youtube.com/playlist?list=PL5dcfbQ7WgMe70Ww9so7M8XTAP9lKqsp7"},
+    {nama:"Pengantar Study Islam",file:"https://drive.google.com/drive/folders/10g8d8Ev9W6hQ8-BrdklLLkMTgZmc_mER",yt:"https://youtube.com/playlist?list=PL5dcfbQ7WgMf6saN6vcygC9YQXqRahgAH"},
+    {nama:"Pengantar Filsafat",file:"https://drive.google.com/drive/folders/1ojQreNKvf4-0TFohtrGMcAyK7Af2A8zG",yt:"https://youtube.com/playlist?list=PL5dcfbQ7WgMdxa1Lse5ZmkK34SNR0QZTh"},
+    {nama:"Bahasa Arab",file:"https://drive.google.com/drive/folders/1pxz6yUJvAZB3eNp4twFkmPvZx248DT0w",yt:"https://youtube.com/playlist?list=PL5dcfbQ7WgMczHmRFB8dkTEtS8v053DnK"},
+    {nama:"AIK 1",file:"https://drive.google.com/drive/folders/1KsLbIO2pTvsf4vLlYqjw3l-sEjNPDK2j",yt:"https://youtube.com/playlist?list=PL5dcfbQ7WgMczHmRFB8dkTEtS8v053DnK"},
+    {nama:"Study Fiqih",file:"https://drive.google.com/drive/folders/1qT9jt_PlrSCNSGpGzZUL0dgCo1TEiRq7",yt:"https://www.youtube.com/playlist?list=PL5dcfbQ7WgMepSfSjK53OE9tnlh8z10vP"},
+    {nama:"Pendidikan Pancasila",file:"https://drive.google.com/drive/folders/1DGcjmuaMn0uMBxqb7-f45ELuzXj-TlWn",yt:"https://www.youtube.com/playlist?list=PL5dcfbQ7WgMfEkliiRokDj8-wVV639XAP"}
+  ],
+  2: [
+    {nama:"Nahwu Wadhih",file:"https://drive.google.com/drive/folders/1xNe4jYsjeLwsPA4rDdoe6DIyC4PGkg-N",yt:"https://www.youtube.com/playlist?list=PL5dcfbQ7WgMdzkut8xQI0L9fbeG6czWK_"},
+    {nama:"Literasi Media & Teknologi Pembelajaran",file:"https://drive.google.com/drive/folders/1xX_xv8PUCJqHJiFkgfKk6LwMnEAdeDwz",yt:"https://youtube.com/playlist?list=PL5dcfbQ7WgMe2MQp7X4UUMCOOUqA_ggmt"},
+    {nama:"Study Hadits",file:"https://drive.google.com/drive/folders/1xkv6AjqgoXdga2tZnJf0kPG9ieJ3iIjx",yt:"https://www.youtube.com/playlist?list=PL5dcfbQ7WgMcwOJ4Xt-8n80dfWrmzlUDq"},
+    {nama:"Bahasa Arab",file:"https://drive.google.com/drive/folders/1xxJU-NcPlguSj3ynA52sSMflNoesHUhT",yt:"https://www.youtube.com/playlist?list=PL5dcfbQ7WgMd9dh0_gkuZA4WRVF1KrKSw"},
+    {nama:"Teori Belajar & Pembelajaran",file:"https://drive.google.com/drive/folders/1xlT352hsqxPh7-EAJ6W7HAJa3KTnpu5y",yt:"https://www.youtube.com/playlist?list=PL5dcfbQ7WgMfo5A1TcVa3pDk8OUyQRKEO"},
+    {nama:"Ilmu Pendidikan Islam",file:"https://drive.google.com/drive/folders/1xraNEdDKB83wYl8Ah9uwDIuoN_l4yiEn",yt:"https://www.youtube.com/playlist?list=PL5dcfbQ7WgMfEQBjU2wK_uA6B375vslGA"},
+    {nama:"Filsafat Ilmu Kalam",file:"https://drive.google.com/drive/folders/1xqx_6uh-Lu8G1QR1PitgLTR_O8SJSfrx",yt:"https://www.youtube.com/playlist?list=PL5dcfbQ7WgMcTiGqe7li0IxH4z6Pg4mq6"},
+    {nama:"Study AIK 2",file:"",yt:""}
+  ],
+  3: [
+    {nama:"Praktik Bisnis Dasar",file:"https://drive.google.com/drive/folders/1Dbap86UboRhrqLIMaCPH6Z9P_yS-BwaV",yt:"https://youtube.com/playlist?list=PLTAdgzC8U2oE"},
+    {nama:"AIK 3",file:"https://drive.google.com/drive/folders/1TCl1b7H6x7lemHD1KgvEyBbDZtSsGsJV",yt:""},
+    {nama:"Islam dan Sains",file:"https://drive.google.com/drive/folders/1pAX8u9YbrcEMFn2wQsRn64Xk9JutmAIV",yt:"https://youtube.com/playlist?list=PLaPxdX6gV3V4"},
+    {nama:"Metodologi Penelitian",file:"https://drive.google.com/drive/folders/1Q2pyg5YRoMFdaBss7vnOqAoYSMo2kxzx",yt:"https://youtube.com/playlist?list=PLYU7zeT7Dtz0"},
+    {nama:"Perencanaan dan Desain Pembelajaran PAI",file:"https://drive.google.com/drive/folders/1IkMX8ROVxvvtT7lmbBP3yPeDd5J-wwHe",yt:"https://youtube.com/playlist?list=PLOzunL_91KPE"},
+    {nama:"Analisis Materi PAI",file:"https://drive.google.com/drive/folders/180h1D5UEdKIUsQIpRmL-4GqMucyZfIkT",yt:"https://youtube.com/playlist?list=PLWomVFFp_7Ec"},
+    {nama:"PAI Multikultural",file:"https://drive.google.com/drive/folders/1eYEYkcWNf4cj_xp2oMptMIl5juywSddv",yt:"https://youtube.com/playlist?list=PLUYMLWjWmU8k"},
+    {nama:"ABY 2A",file:"https://drive.google.com/drive/folders/1ryB2qTZJ-wdMj29Rtom3FgL09D8h6tzI",yt:"https://youtube.com/playlist?list=PLe4cWcYNA9WM"},
+    {nama:"Nahwu Wadhih 2",file:"https://drive.google.com/drive/folders/1boHOwnWnNADExfffqOaHD4ooIT7eiJ8n",yt:"https://youtube.com/playlist?list=PLfpk9Srgp5Co"}
+  ]
+};
+
+const semesterGrid = document.getElementById('semesterGrid');
+for(let semester=1; semester<=8; semester++){
+  const available = Boolean(data[semester]);
+  const card = document.createElement('div');
+  card.className = 'card semester';
+  card.innerHTML = `📘 Semester ${semester}<small>${available ? (data[semester].length + ' mata kuliah') : 'Segera dilengkapi'}</small>`;
+  if(available) card.addEventListener('click',()=>openSemester(semester));
+  else { card.style.opacity='.55'; card.style.cursor='default'; }
+  semesterGrid.appendChild(card);
+}
+
+function openSemester(semester){
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('semesterPage').classList.remove('hidden');
+  document.getElementById('semesterTitle').textContent='Daftar Mata Kuliah Semester '+semester;
+  const content=document.getElementById('content');
+  content.innerHTML='';
+  data[semester].forEach(item=>{
+    const card=document.createElement('article');
+    card.className='card course-card';
+    const title=document.createElement('h3');
+    title.textContent='📗 '+item.nama;
+    card.appendChild(title);
+    const links=document.createElement('div');
+    links.className='links';
+    if(item.file){const a=document.createElement('a');a.href=item.file;a.target='_blank';a.rel='noopener noreferrer';a.textContent='📄 Google Drive';links.appendChild(a);}
+    if(item.yt){const a=document.createElement('a');a.href=item.yt;a.target='_blank';a.rel='noopener noreferrer';a.className='youtube';a.textContent='▶ YouTube';links.appendChild(a);}
+    if(!item.file&&!item.yt){const p=document.createElement('p');p.className='empty';p.textContent='Tautan materi belum tersedia.';card.appendChild(p);}
+    if(item.file||item.yt)card.appendChild(links);
+    content.appendChild(card);
+  });
+  if(semester===1||semester===2){
+    const card=document.createElement('article');card.className='card course-card';
+    card.innerHTML='<h3>📝 Absensi Semester '+semester+'</h3>';
+    const links=document.createElement('div');links.className='links';
+    const a=document.createElement('a');a.href=attendanceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Isi Absensi';links.appendChild(a);card.appendChild(links);content.appendChild(card);
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){
+  document.getElementById('home').classList.remove('hidden');
+  document.getElementById('semesterPage').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
